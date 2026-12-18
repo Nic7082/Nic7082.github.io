@@ -1,0 +1,154 @@
+/* ==========================================================================
+   02 // TABLE OF CONTENTS & ARCHITECT DOSSIER
+   ========================================================================== */
+
+.toc-section {
+  padding: 84px clamp(32px, 4vw, 64px) 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+.toc-section > .editorial-container {
+  margin: auto;
+}
+
+.editorial-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: 28px;
+}
+
+.sheet-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+  color: var(--ink);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr clamp(320px, 27vw, 390px);
+  gap: clamp(40px, 4.5vw, 72px);
+  align-items: start;
+}
+
+.toc-row {
+  display: grid;
+  grid-template-columns: 76px 1fr clamp(180px, 16vw, 230px);
+  gap: 24px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.toc-row--upcoming {
+  opacity: 0.56;
+}
+
+.toc-row--compact {
+  padding: 20px 0;
+}
+
+.plate-num {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--ink-muted);
+}
+
+.toc-row__title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.toc-row__title-line h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 400;
+}
+
+.toc-row__title-line h3 a:hover {
+  color: var(--accent);
+}
+
+.toc-row__body p {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 680px;
+}
+
+.toc-row__thumb {
+  width: 100%;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.toc-row__thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.35s var(--ease-folio);
+}
+
+.toc-row:hover .toc-row__thumb img {
+  transform: scale(1.05);
+}
+
+.toc-row__thumb--empty {
+  border: 1px dashed var(--rule);
+}
+
+/* Portrait & Sidebar */
+.dossier-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 2px;
+}
+
+.portrait-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.editorial-portrait {
+  width: 100%;
+  aspect-ratio: 4 / 3.7;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.dossier-text h4 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+}
+
+.dossier-text p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}

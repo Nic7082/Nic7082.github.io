@@ -1,0 +1,345 @@
+/* ==========================================================================
+   03 // ENGINEERING PROJECT MONOGRAPH SPREAD & INTERACTIVE FIGURES
+   ========================================================================== */
+
+.project-section {
+  padding: 88px clamp(32px, 4vw, 64px) 68px;
+}
+
+.project-spread {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: clamp(36px, 4vw, 64px);
+  align-items: start;
+  padding-bottom: 58px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.spread-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.figure-caption {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.pcb-3d-stage {
+  position: relative;
+  height: clamp(480px, 60vh, 580px);
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  background: transparent;
+  user-select: none;
+}
+
+.pcb-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pcb-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.pcb-3d-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  color: var(--ink);
+}
+
+.spread-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.spread-title-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.spread-project-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 4vw, 3.6rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--ink-muted);
+}
+
+.spread-subtitle {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 1.2rem;
+  color: var(--ink-muted);
+}
+
+.project-meta-table {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.meta-row {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: 16px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.meta-row dt {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.meta-row dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.inline-link {
+  border-bottom: 1px solid var(--rule-strong);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.inline-link:hover {
+  color: var(--ink-muted);
+  border-bottom-color: var(--ink-muted);
+}
+
+.spread-description .desc-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.08rem;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+}
+
+.spread-description p {
+  margin: 0 0 14px;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+.spread-description p:last-child {
+  margin-bottom: 0;
+}
+
+/* Interactive Figures */
+.project-figure-band {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.figure-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.figure-header h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.2vw, 2.05rem);
+  font-weight: 300;
+  color: var(--ink);
+}
+
+/* System Pipeline Inspector */
+.simple-pipeline {
+  position: relative;
+}
+
+.pipeline-nodes {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.p-node {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 18px 14px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.p-node strong {
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.p-node small {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.p-node:hover {
+  border-color: var(--rule-strong);
+  background: var(--surface);
+}
+
+.p-node.is-selected {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  background: var(--paper-alt);
+}
+
+.p-node.is-selected .mono-meta {
+  color: var(--ink);
+}
+
+.pipeline-arrow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+  user-select: none;
+}
+
+.simple-inspector {
+  padding: 6px 0 4px;
+  border-top: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.simple-inspector h4 {
+  margin: 6px 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+}
+
+.simple-inspector p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.inspector-spec {
+  padding: 18px 20px;
+  background: var(--paper-alt);
+  border-left: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+/* Raw vs. Processed Audio Comparison */
+.raw-processed-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 48px;
+  align-items: stretch;
+}
+
+.rp-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.rp-info > p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.ab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 0;
+}
+
+.ab-toggle {
+  display: inline-flex;
+  border: 1px solid var(--rule-strong);
+}
+
+.ab-btn {
+  padding: 11px 18px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.ab-btn.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.rp-viz {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.audio-spectrum-canvas {
+  width: 100%;
+  flex: 1;
+  min-height: 185px;
+  display: block;
+  background: var(--paper-alt);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.plate-caption-light {
+  padding-top: 0;
+  line-height: 1.2;
+}

@@ -1,0 +1,82 @@
+/* ==========================================================================
+   04 // THANKS & CONTACT
+   ========================================================================== */
+
+.contact-section {
+  padding: 84px clamp(32px, 4vw, 64px) 64px;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-section > .editorial-container {
+  margin: auto;
+}
+
+.contact-layout {
+  max-width: 1180px;
+  width: 100%;
+}
+
+.contact-title {
+  margin-bottom: 18px;
+  font-size: clamp(3.2rem, 5.8vw, 4.8rem);
+}
+
+.contact-lead {
+  max-width: 740px;
+  margin: 0 0 36px;
+  color: var(--ink-muted);
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px 56px;
+  padding: 30px 0;
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 34px;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.contact-item__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contact-val {
+  font-size: 1.14rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.contact-val:hover {
+  color: var(--ink-muted);
+}
+
+.copy-btn {
+  padding: 2px 8px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

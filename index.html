@@ -1,3 +1,425 @@
-<link rel="stylesheet" href="/css/style.css">
-<script type="module" src="/js/script.js"></script>
-<p>Hello, World!</p>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicholas A. Jennings — Computer &amp; Electrical Engineering Portfolio</title>
+  <meta
+    name="description"
+    content="Interactive Computer & Electrical Engineering portfolio of Nicholas A. Jennings, Second-Year at the University of Virginia. Featuring LiveScribe."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Jost:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <!-- Prominent Accessible Top-Right Page Navigation (No scrolling required) -->
+  <nav class="folio-pager" aria-label="Page Navigation">
+    <button
+      class="pager-btn pager-btn--prev"
+      id="prevPageBtn"
+      type="button"
+      aria-label="Previous page"
+      title="Previous page (Left Arrow)"
+    >
+      <span aria-hidden="true">←</span><span>Prev</span>
+    </button>
+    <span class="mono-meta folio-pager__count" id="pageCounter" aria-hidden="true">01 / 04</span>
+    <button
+      class="pager-btn pager-btn--next"
+      id="nextPageBtn"
+      type="button"
+      aria-label="Next page"
+      title="Next page (Right Arrow)"
+    >
+      <span>Next</span><span aria-hidden="true">→</span>
+    </button>
+    <span id="pageLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></span>
+  </nav>
+
+  <main class="folio-viewport" id="folioViewport">
+    <div class="folio-track" id="folioTrack">
+
+      <!-- =========================================================
+           01 // MINIMAL ARCHITECTURAL COVER PAGE
+           ========================================================= -->
+      <section class="folio-section cover-section" id="cover" data-nav-title="Cover" aria-label="Cover Page">
+        <div class="cover-lockup">
+          <h1 class="cover-wordmark">PORTFOLIO</h1>
+          <div class="cover-meta-stack">
+            <span class="cover-name">NICHOLAS A. JENNINGS</span>
+            <span class="cover-sub">COMPUTER &amp; ELECTRICAL ENGINEERING · SECOND-YEAR</span>
+          </div>
+        </div>
+
+        <div class="cover-panorama">
+          <canvas id="coverCanvas" class="cover-canvas" aria-hidden="true"></canvas>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           02 // TABLE OF CONTENTS & SECTION NAVIGATION
+           ========================================================= -->
+      <section
+        class="folio-section toc-section"
+        id="contents"
+        data-nav-title="Table of Contents"
+        aria-label="Table of Contents"
+      >
+        <div class="editorial-container">
+          <div class="editorial-masthead">
+            <h2 class="sheet-heading">Table of Contents</h2>
+          </div>
+
+          <div class="toc-grid">
+            <!-- Project & Section Schedule -->
+            <div class="toc-list">
+              <!-- Project 01: LiveScribe -->
+              <article class="toc-row">
+                <div class="toc-row__num">
+                  <span class="plate-num">01</span>
+                </div>
+
+                <div class="toc-row__body">
+                  <div class="toc-row__title-line">
+                    <h3><a href="#livescribe">LiveScribe</a></h3>
+                  </div>
+                  <p>
+                    Real-time speech-to-text instrument built around a custom two-layer Sallen-Key band-pass PCB, RP2040 ping-pong DMA capture, spectral subtraction, and WhisperLive streaming.
+                  </p>
+                </div>
+
+                <a href="#livescribe" class="toc-row__thumb" tabindex="-1" aria-hidden="true">
+                  <img src="./assets/projects/livescribe/pcb-iso.png" alt="" loading="lazy" />
+                </a>
+              </article>
+
+              <!-- Forthcoming Slot -->
+              <div class="toc-row toc-row--upcoming" aria-disabled="true">
+                <div class="toc-row__num">
+                  <span class="plate-num">02+</span>
+                </div>
+                <div class="toc-row__body">
+                  <div class="toc-row__title-line">
+                    <h3>Forthcoming Engineering Plates</h3>
+                  </div>
+                  <p>
+                    Upcoming Computer &amp; Electrical Engineering builds—RF hardware, FPGA digital logic, and embedded systems—will be indexed here.
+                  </p>
+                </div>
+                <div class="toc-row__thumb toc-row__thumb--empty">
+                  <span class="mono-meta">TBD</span>
+                </div>
+              </div>
+
+              <!-- Contact Section Index Row -->
+              <div class="toc-row toc-row--compact">
+                <div class="toc-row__num">
+                  <span class="plate-num">03</span>
+                </div>
+                <div class="toc-row__body">
+                  <div class="toc-row__title-line">
+                    <h3><a href="#contact">Contact Information</a></h3>
+                  </div>
+                  <p>Direct email, GitHub, LinkedIn, UVA credentials, and full resume PDF.</p>
+                </div>
+                <a href="#contact" class="toc-row__thumb toc-row__thumb--empty" tabindex="-1" aria-hidden="true">
+                  <span class="mono-meta">CONTACT</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Architect Dossier Column -->
+            <aside class="dossier-col">
+              <div class="portrait-frame">
+                <img src="./assets/headshot.jpg" alt="Portrait of Nicholas A. Jennings" class="editorial-portrait" />
+              </div>
+
+              <div class="dossier-text">
+                <h4>About</h4>
+                <p>
+                  Second-year Computer &amp; Electrical Engineering student at the University of Virginia (3.95 GPA) building end-to-end systems bridging analog circuits, microcontroller firmware, and real-time software.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           03 // PROJECT 01: LIVESCRIBE (ARCHITECTURAL SPREAD + FIGURES)
+           ========================================================= -->
+      <section
+        class="folio-section project-section"
+        id="livescribe"
+        data-nav-title="LiveScribe"
+        aria-label="Project 01: LiveScribe"
+      >
+        <div class="editorial-container">
+
+          <!-- Main Monograph Spread: Left = Title, Metadata + Description, Right = Interactive 3D PCB Viewer (Fig. 1) -->
+          <div class="project-spread">
+            <div class="spread-editorial">
+              <header class="spread-title-bar">
+                <h2 class="spread-project-title">LIVESCRIBE</h2>
+                <span class="spread-subtitle">| Embedded Speech-to-Text System</span>
+              </header>
+
+              <dl class="project-meta-table">
+                <div class="meta-row"><dt>Scope:</dt><dd>Analog Front End, RP2040 Firmware, Real-Time DSP &amp; ASR</dd></div>
+                <div class="meta-row"><dt>Hardware:</dt><dd>2-Layer PCB (54.6 × 70.1 mm), MAX4466, 95 Hz–3.6 kHz Sallen-Key BPF</dd></div>
+                <div class="meta-row"><dt>Firmware:</dt><dd>16 kHz / 12-bit Free-Running ADC, Ping-Pong DMA, 648 B CRC-16 USB</dd></div>
+                <div class="meta-row"><dt>Software:</dt><dd>20 Hz DC Blocker, 32 ms OLA Spectral Subtraction, WhisperLive</dd></div>
+                <div class="meta-row">
+                  <dt>Repository:</dt>
+                  <dd>
+                    <a href="https://github.com/Nic7082/LiveScribe" target="_blank" rel="noopener" class="inline-link">
+                      github.com/Nic7082/LiveScribe ↗
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+
+              <div class="spread-description">
+                <h3 class="desc-heading">DESCRIPTION</h3>
+                <p>
+                  LiveScribe engineers every boundary of a real-time voice-to-text instrument—replacing opaque USB microphones with a transparent hardware-to-software signal chain. An electret preamp feeds a fourth-order Sallen-Key band-pass filter (cascaded 2nd-order Butterworth high-pass at 95 Hz and 2nd-order low-pass at 3.6 kHz) biased at 1.65 V to preserve speech formants while rejecting DC offset and aliasing above the 8 kHz Nyquist limit.
+                </p>
+                <p>
+                  On the Raspberry Pi Pico (RP2040), two chained DMA channels fill alternating 320-sample buffers at 16 kHz so sampling never pauses. Frames stream over USB CDC as checksummed 648-byte packets into a three-thread Python pipeline that performs spectral subtraction before forwarding 100 ms chunks to a local WhisperLive server.
+                </p>
+              </div>
+            </div>
+
+            <!-- Figure 1: Interactive 3D PCB Viewer -->
+            <div class="spread-visual">
+              <div class="pcb-3d-stage" id="pcb3dStage">
+                <canvas
+                  id="pcb3dCanvas"
+                  class="pcb-3d-canvas"
+                  aria-label="Interactive 3D rotatable LiveScribe PCB model"
+                ></canvas>
+                <div class="pcb-3d-loading mono-meta" id="pcb3dLoading">LOADING 3D PCB…</div>
+              </div>
+              <p class="figure-caption mono-meta">Fig. 1 — Interactive 3D PCB Assembly (drag to orbit, scroll to zoom)</p>
+            </div>
+          </div>
+
+          <!-- System Pipeline -->
+          <div class="project-figure-band" id="ls-pipeline">
+            <div class="figure-header">
+              <h3>System Pipeline</h3>
+            </div>
+
+            <div class="simple-pipeline">
+              <div class="pipeline-nodes" id="pipelineStages">
+                <button class="p-node is-selected" type="button" data-stage="0" aria-pressed="true">
+                  <span class="mono-meta">01</span>
+                  <strong>MAX4466</strong>
+                  <small>Electret Mic</small>
+                </button>
+                <span class="pipeline-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 14" width="24" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter">
+                    <line x1="1" y1="7" x2="21" y2="7" />
+                    <polyline points="16,2 22,7 16,12" />
+                  </svg>
+                </span>
+                <button class="p-node" type="button" data-stage="1" aria-pressed="false">
+                  <span class="mono-meta">02</span>
+                  <strong>Sallen-Key</strong>
+                  <small>95 Hz – 3.6 kHz</small>
+                </button>
+                <span class="pipeline-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 14" width="24" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter">
+                    <line x1="1" y1="7" x2="21" y2="7" />
+                    <polyline points="16,2 22,7 16,12" />
+                  </svg>
+                </span>
+                <button class="p-node" type="button" data-stage="2" aria-pressed="false">
+                  <span class="mono-meta">03</span>
+                  <strong>ADC + DMA</strong>
+                  <small>16 kHz · Ping-Pong</small>
+                </button>
+                <span class="pipeline-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 14" width="24" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter">
+                    <line x1="1" y1="7" x2="21" y2="7" />
+                    <polyline points="16,2 22,7 16,12" />
+                  </svg>
+                </span>
+                <button class="p-node" type="button" data-stage="3" aria-pressed="false">
+                  <span class="mono-meta">04</span>
+                  <strong>USB CDC</strong>
+                  <small>0xAA55 + CRC-16</small>
+                </button>
+                <span class="pipeline-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 14" width="24" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter">
+                    <line x1="1" y1="7" x2="21" y2="7" />
+                    <polyline points="16,2 22,7 16,12" />
+                  </svg>
+                </span>
+                <button class="p-node" type="button" data-stage="4" aria-pressed="false">
+                  <span class="mono-meta">05</span>
+                  <strong>Spectral Sub</strong>
+                  <small>32 ms OLA DSP</small>
+                </button>
+                <span class="pipeline-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 14" width="24" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter">
+                    <line x1="1" y1="7" x2="21" y2="7" />
+                    <polyline points="16,2 22,7 16,12" />
+                  </svg>
+                </span>
+                <button class="p-node" type="button" data-stage="5" aria-pressed="false">
+                  <span class="mono-meta">06</span>
+                  <strong>WhisperLive</strong>
+                  <small>Real-Time ASR</small>
+                </button>
+              </div>
+
+              <div class="simple-inspector" id="stageInspector"></div>
+            </div>
+          </div>
+
+          <!-- Raw vs. Processed Tests -->
+          <div class="project-figure-band" id="ls-audio">
+            <div class="figure-header">
+              <h3>Raw vs. Processed Tests</h3>
+            </div>
+
+            <div class="raw-processed-grid">
+              <div class="rp-info">
+                <p>
+                  Real 16 kHz mono WAV captures recorded from the LiveScribe hardware (<code>test_long.wav</code> vs. <code>output_long_spectral.wav</code>). Switch between Track A and Track B mid-playback to compare the raw 12-bit ADC capture against 32 ms overlap-add spectral subtraction.
+                </p>
+
+                <div class="ab-toolbar">
+                  <button class="btn-primary" id="audioPlayBtn" type="button">▶ Play Recording</button>
+                  <div class="ab-toggle" role="group" aria-label="Audio Track Toggle">
+                    <button class="ab-btn is-active" id="modeRawBtn" type="button" data-mode="raw" aria-pressed="true">
+                      A · Raw Pico ADC
+                    </button>
+                    <button class="ab-btn" id="modeCleanBtn" type="button" data-mode="clean" aria-pressed="false">
+                      B · Processed (Spectral Sub)
+                    </button>
+                  </div>
+                  <span class="mono-meta" id="audioTimeLabel">00:00 / 00:35</span>
+                </div>
+              </div>
+
+              <div class="rp-viz">
+                <canvas
+                  id="audioSpectrumCanvas"
+                  class="audio-spectrum-canvas"
+                  width="760"
+                  height="205"
+                  aria-label="FFT frequency spectrum comparing raw and processed audio"
+                ></canvas>
+                <p class="figure-caption mono-meta">Fig. 2 — 16 kHz FFT Frequency Spectrum (Raw vs. Denoised)</p>
+                <div class="plate-caption-light">
+                  <span class="mono-meta" id="audioStatusCaption">READY — PRESS PLAY TO STREAM ACTUAL 16 kHz HARDWARE AUDIO</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           04 // THANKS & CONTACT
+           ========================================================= -->
+      <section
+        class="folio-section contact-section"
+        id="contact"
+        data-nav-title="Contact Information"
+        aria-label="Thanks and Contact"
+      >
+        <div class="editorial-container">
+          <div class="contact-layout">
+            <div class="contact-hero">
+              <h2 class="sheet-heading contact-title">Thank You<br />for Reviewing.</h2>
+              <p class="contact-lead">
+                Seeking Computer &amp; Electrical Engineering internships, embedded/hardware research collaborations, and opportunities to engineer systems from transistor to software.
+              </p>
+
+              <div class="contact-list">
+                <div class="contact-item">
+                  <span class="mono-meta">Primary Email</span>
+                  <div class="contact-item__row">
+                    <a id="contactEmailLink" href="mailto:nicholasjennings708@gmail.com" class="contact-val">
+                      nicholasjennings708@gmail.com
+                    </a>
+                    <button
+                      class="copy-btn mono-meta"
+                      id="copyEmailBtn"
+                      type="button"
+                      data-copy="nicholasjennings708@gmail.com"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <span class="mono-meta">University Email</span>
+                  <a id="contactUniversityEmailLink" href="mailto:pby7ug@virginia.edu" class="contact-val">
+                    pby7ug@virginia.edu
+                  </a>
+                </div>
+                <div class="contact-item">
+                  <span class="mono-meta">GitHub</span>
+                  <a
+                    id="contactGithubLink"
+                    href="https://github.com/Nic7082"
+                    target="_blank"
+                    rel="noopener"
+                    class="contact-val"
+                  >
+                    github.com/Nic7082 ↗
+                  </a>
+                </div>
+                <div class="contact-item">
+                  <span class="mono-meta">LinkedIn</span>
+                  <a
+                    id="contactLinkedinLink"
+                    href="https://www.linkedin.com/in/nicholas-jennings-52a85b27b"
+                    target="_blank"
+                    rel="noopener"
+                    class="contact-val"
+                  >
+                    Nicholas Jennings ↗
+                  </a>
+                </div>
+                <div class="contact-item">
+                  <span class="mono-meta">Phone</span>
+                  <a id="contactPhoneLink" href="tel:+15712098360" class="contact-val">571-209-8360</a>
+                </div>
+                <div class="contact-item">
+                  <span class="mono-meta">Location</span>
+                  <span id="contactLocation" class="contact-val">Charlottesville, VA</span>
+                </div>
+              </div>
+
+              <div class="contact-actions">
+                <a
+                  id="contactResumeLink"
+                  href="./assets/resume.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn-primary"
+                >
+                  Download Resume (PDF) ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

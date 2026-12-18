@@ -1,0 +1,136 @@
+/* ==========================================================================
+   FOLIO SHELL, TOP-RIGHT PAGER & SHARED ACTIONS
+   ========================================================================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease-folio),
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.editorial-container {
+  max-width: 1520px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Horizontal Left-to-Right Folio Track (sizes dynamically to N sections) */
+.folio-viewport {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.folio-track {
+  display: flex;
+  width: max-content;
+  height: 100vh;
+  transition: transform 0.65s var(--ease-folio);
+  will-change: transform;
+}
+
+.folio-section {
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  background: var(--paper);
+}
+
+/* Prominent Fixed Top-Right Horizontal Pager */
+.folio-pager {
+  position: fixed;
+  top: 16px;
+  right: 28px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 0 4px 16px rgba(31, 35, 40, 0.09);
+}
+
+.folio-pager__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 0 12px;
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  user-select: none;
+}
+
+.pager-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 48px;
+  height: 46px;
+  padding: 0 16px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    opacity 0.18s;
+}
+
+.pager-btn--next:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pager-btn:hover:not(:disabled) {
+  background: var(--paper-alt);
+}
+
+.pager-btn--next:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+.pager-btn:disabled {
+  background: var(--paper);
+  color: var(--ink-muted);
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folio-track {
+    transition: none;
+  }
+}

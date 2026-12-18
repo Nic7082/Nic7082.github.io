@@ -1,2 +1,19 @@
+# Dependencies & build output
 node_modules/
 dist/
+
+# Logs & caches
+npm-debug.log*
+*.log
+.eslintcache
+
+# Editor & OS metadata
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Environment overrides
+.env
+.env.*
